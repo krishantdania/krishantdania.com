@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishant Dania</title>
+<meta name="claude:search" content="A plain, text-only personal home page for Krishant Dania. A centered serif name heads a short two-column list of underlined blue links to About, Projects, Resume, Writing, Reading List and Contact, each opening a simple page of text. Styled after old-fashioned, no-frills corporate home pages: black serif text on white, no images or decoration.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#000,#e8e8e8);--link:light-dark(#0000ee,#8ab4ff);--seen:light-dark(#551a8b,#c6a6ff);--rule:light-dark(#999,#555);--dim:light-dark(#444,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Times New Roman",Times,Georgia,serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:40px 16px 48px}
+a{color:var(--link)}a:visited{color:var(--seen)}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+h1{font-size:clamp(30px,6vw,40px);font-weight:bold;text-align:center;margin:0;line-height:1.1}
+.sub{text-align:center;margin:6px 0 0}
+hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+ul.links{columns:2;column-gap:40px;margin:0;padding-left:22px}
+ul.links li{break-inside:avoid;padding:6px 0}
+@media(max-width:420px){ul.links{columns:1}}
+h2{font-size:24px;margin:0 0 12px}
+p{margin:0 0 14px}
+.back{display:inline-block;margin-bottom:20px}
+.note{color:var(--dim);font-size:14px}
+footer{text-align:center;font-size:14px;color:var(--dim)}
+footer p{margin:4px 0}
+section[hidden]{display:none}
+dl{margin:0}dt{font-weight:bold;margin-top:12px}dd{margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>KRISHANT DANIA</h1>
+<p class="sub">Personal Home Page</p>
+<hr>
+
+<section id="home">
+<ul class="links">
+<li><a href="#about">About Me</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#writing">Writing</a></li>
+<li><a href="#reading">Reading List</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</section>
+
+<section id="about" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>About Me</h2>
+<p>A few plain sentences about who you are, what you do and what you care about go here.</p>
+<p>A second short paragraph on where you are now and what you are working toward.</p>
+</section>
+
+<section id="projects" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Projects</h2>
+<dl>
+<dt>Project name, 2026</dt>
+<dd>One line on what it is and what you did. <a href="#projects">Link</a></dd>
+<dt>Project name, 2025</dt>
+<dd>One line on what it is and what you did. <a href="#projects">Link</a></dd>
+</dl>
+</section>
+
+<section id="resume" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Resume</h2>
+<dl>
+<dt>Experience</dt>
+<dd>Role, Organisation, years</dd>
+<dt>Education</dt>
+<dd>Degree, Institution, year</dd>
+<dt>Skills</dt>
+<dd>A short, comma-separated list</dd>
+</dl>
+</section>
+
+<section id="writing" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Writing</h2>
+<ul>
+<li><a href="#writing">Title of an essay or letter</a> (2026)</li>
+<li><a href="#writing">Title of an essay or letter</a> (2025)</li>
+</ul>
+</section>
+
+<section id="reading" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Reading List</h2>
+<ul>
+<li>Book title, Author</li>
+<li>Book title, Author</li>
+</ul>
+</section>
+
+<section id="contact" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Contact</h2>
+<p>Email: your address here</p>
+<p>Elsewhere: links to any profiles you keep.</p>
+</section>
+
+<hr>
+<footer>
+<p class="note">Placeholder text throughout: replace it with your own.</p>
+<p>Copyright &copy; 2026 Krishant Dania</p>
+</footer>
+</main>
+<script>
+{
+  const ids = ['home','about','projects','resume','writing','reading','contact'];
+  function show(){
+    const h = location.hash.slice(1);
+    const cur = ids.includes(h) ? h : 'home';
+    for (const id of ids) document.getElementById(id).hidden = id !== cur;
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
