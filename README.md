@@ -1,7 +1,59 @@
 # krishantdania.com
 
-The whole website is one file: **`index.html`**. Change that file and the site changes.
+Almost everything is in one file: **`index.html`**. Change that file and the site changes.
+Your writing lives in the **`_posts`** folder (see "How to add writing" below).
 Live at https://krishantdania.com, usually about a minute after you save.
+
+## How to add writing
+
+Each piece of writing is one small text file in the **`_posts`** folder. The Writing page
+lists them automatically, newest first. You never edit `index.html` for this.
+
+1. Go to https://github.com/krishantdania/krishantdania.com/tree/main/_posts
+2. Click **Add file → Create new file**.
+3. Name the file with the date, then a short title, joined by hyphens, ending in `.md`:
+   `2026-12-21-bail-reform-in-louisiana.md`
+   (The date decides the order on the Writing page. The words become the web address.)
+4. Paste the template from [`_drafts/TEMPLATE.md`](_drafts/TEMPLATE.md) and fill it in.
+5. Click **Commit changes**. About a minute later it's on the Writing page.
+
+**Three kinds of writing, one template:**
+
+- **A piece you're publishing on your own site.** Fill in `title`, delete the `publication`
+  and `link` lines, and write the piece below the second `---` line.
+- **A piece published somewhere else** (a journal, a blog, a newspaper). Fill in `title`,
+  `publication` and `link` (the article's web address), and delete everything below the
+  second `---`. The Writing list links straight to it.
+- **A PDF** (a brief, a paper). First upload the PDF: open the **`files`** folder, click
+  **Add file → Upload files**, and drop it in. Then create the post as above with
+  `link: /files/the-file-name.pdf`.
+
+A finished file looks like this:
+
+```
+---
+layout: post
+title: Why First Appearances Matter
+---
+
+The first time a client sees a judge is often...
+
+Second paragraph here.
+```
+
+**Formatting inside a piece:** blank line between paragraphs; `*italics*`; `**bold**`;
+`> quotation`; `[link text](https://example.com)`; `## Subheading`.
+
+**To edit or remove a piece,** open it in `_posts` and use the pencil (edit) or the
+`...` menu → **Delete file**.
+
+**Don't put anything in `_drafts`** you want on the site. GitHub never publishes that folder,
+so it's a safe place for the template and for unfinished pieces.
+
+If a piece doesn't appear after a few minutes, the top of the file is the usual cause:
+check that the two `---` lines are there and that the title line looks like `title: Some Title`.
+If the title has a colon in it, wrap it in quotes: `title: "Bail: A Primer"`.
+You can see build errors under the repo's **Actions** tab.
 
 ## How to edit (in your browser, no software needed)
 

@@ -1,0 +1,6 @@
+# Site settings for GitHub Pages. You shouldn't need to change these.
+title: Krishant Dania
+markdown: kramdown
+permalink: /writing/:year/:title/
+exclude:
+  - README.md

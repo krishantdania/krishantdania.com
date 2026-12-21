@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | Krishant Dania</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<h1><a href="/" style="color:inherit;text-decoration:none">KRISHANT DANIA</a></h1>
+<p class="sub">Criminal Defense Attorney</p>
+<hr>
+<a class="back" href="/#writing">Back to Writing</a>
+<h2>{{ page.title }}</h2>
+<p class="meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.publication %} · {{ page.publication }}{% endif %}</p>
+{{ content }}
+<hr>
+<footer>
+<p>This website is for general information only. It is not legal advice and does not create an attorney-client relationship.</p>
+<p>Copyright &copy; {{ site.time | date: "%Y" }} Krishant Dania</p>
+</footer>
+</main>
+</body>
+</html>
