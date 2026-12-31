@@ -89,6 +89,9 @@ leave the parts in `< >` alone.
 
 ## How to add favorites
 
+**The Favorites page is hidden for now.** To show it, open `index.html` and change
+`show_favorites: false` to `show_favorites: true` near the top. Change it back to hide it again.
+
 1. Open `index.html`, click the pencil, and use Ctrl+F to find `FAVORITES`.
 2. Under "Best Books of 2026" or "Best Movies of 2026", replace `<li>Coming soon</li>`
    with one line per favorite:

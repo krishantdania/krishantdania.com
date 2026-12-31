@@ -1,5 +1,7 @@
 ---
 # This header lets GitHub fill in the Writing list automatically. Leave it in place.
+# Change false to true to show the Favorites page.
+show_favorites: false
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -29,7 +31,7 @@
 <li><a href="#experience">Experience</a></li>
 <li><a href="#education">Education and Training</a></li>
 <li><a href="#writing">Writing</a></li>
-<li><a href="#favorites">Favorites</a></li>
+{% if page.show_favorites %}<li><a href="#favorites">Favorites</a></li>{% endif %}
 <li><a href="#contact">Contact</a></li>
 </ul>
 </section>
@@ -117,6 +119,7 @@
 {% endif %}
 </section>
 
+{% if page.show_favorites %}
 <!-- ============ FAVORITES ============ -->
 <!-- To fill in a list, replace its "Coming soon" line with one line per favorite, like this:
 <li><i>Title</i>, Author or Director. A sentence on why, if you like.</li>
@@ -135,6 +138,7 @@
 <li>Coming soon</li>
 </ul>
 </section>
+{% endif %}
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" hidden>
@@ -152,7 +156,7 @@
 <script>
 {
   // Every section id must be listed here for its link to work.
-  const ids = ['home','about','experience','education','writing','favorites','contact'];
+  const ids = ['home','about','experience','education','writing','favorites','contact'].filter(id => document.getElementById(id));
   function show(event){
     const h = location.hash.slice(1);
     const cur = ids.includes(h) ? h : 'home';
