@@ -87,6 +87,21 @@ leave the parts in `< >` alone.
 | `<a href="https://…">text</a>` | A link |
 | `&amp;` | Writes an ampersand (&) |
 
+## How to add favorites
+
+1. Open `index.html`, click the pencil, and use Ctrl+F to find `FAVORITES`.
+2. Under "Best Books of 2026" or "Best Movies of 2026", replace `<li>Coming soon</li>`
+   with one line per favorite:
+
+```html
+<li><i>Title</i>, Author or Director. A sentence on why, if you like.</li>
+```
+
+3. Click **Commit changes**.
+
+**Next year:** copy a heading and its list (from `<h3>` to `</ul>`), paste it above the 2026 ones,
+and change the year.
+
 ## Common changes
 
 **Change a sentence.** Just retype it between the tags.
@@ -109,7 +124,7 @@ leave the parts in `< >` alone.
 1. In the HOME PAGE LINKS block, add a line: `<li><a href="#publications">Publications</a></li>`
 2. Copy the whole CONTACT block (from `<section` to `</section>`), paste it below, and change `id="contact"` to `id="publications"`, then change the heading and text.
 3. Near the bottom of the file, add the new name to this list:
-   `const ids = ['home','about','experience','education','contact','publications'];`
+   `const ids = ['home','about','experience','education','writing','favorites','contact','publications'];`
 
 **Remove a page.** Do those three steps in reverse: delete its link, its block, and its name from the list.
 

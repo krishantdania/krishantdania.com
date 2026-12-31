@@ -29,6 +29,7 @@
 <li><a href="#experience">Experience</a></li>
 <li><a href="#education">Education and Training</a></li>
 <li><a href="#writing">Writing</a></li>
+<li><a href="#favorites">Favorites</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </section>
@@ -116,6 +117,25 @@
 {% endif %}
 </section>
 
+<!-- ============ FAVORITES ============ -->
+<!-- To fill in a list, replace its "Coming soon" line with one line per favorite, like this:
+<li><i>Title</i>, Author or Director. A sentence on why, if you like.</li>
+-->
+<section id="favorites" hidden>
+<a class="back" href="#">Back to Home Page</a>
+<h2>Favorites</h2>
+
+<h3>Best Books of 2026</h3>
+<ul>
+<li>Coming soon</li>
+</ul>
+
+<h3>Best Movies of 2026</h3>
+<ul>
+<li>Coming soon</li>
+</ul>
+</section>
+
 <!-- ============ CONTACT ============ -->
 <section id="contact" hidden>
 <a class="back" href="#">Back to Home Page</a>
@@ -132,7 +152,7 @@
 <script>
 {
   // Every section id must be listed here for its link to work.
-  const ids = ['home','about','experience','education','writing','contact'];
+  const ids = ['home','about','experience','education','writing','favorites','contact'];
   function show(event){
     const h = location.hash.slice(1);
     const cur = ids.includes(h) ? h : 'home';
