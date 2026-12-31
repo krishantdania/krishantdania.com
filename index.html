@@ -7,8 +7,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krishant Dania</title>
-<meta name="claude:search" content="A plain, text-only personal home page for Krishant Dania, a criminal defense attorney. A centered serif name heads a short two-column list of underlined blue links to About Me, Experience, Education and Training, Writing, and Contact, each opening a simple page of text. Styled after old-fashioned, no-frills corporate home pages: black serif text on white, no images or decoration.">
+<meta name="description" content="Krishant Dania is a criminal defense attorney and former staff attorney at Orleans Public Defenders in New Orleans.">
+<meta property="og:title" content="Krishant Dania">
+<meta property="og:description" content="Krishant Dania is a criminal defense attorney and former staff attorney at Orleans Public Defenders in New Orleans.">
+<meta property="og:url" content="https://krishantdania.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://krishantdania.com/">
 <link rel="stylesheet" href="/style.css">
+<noscript><style>section[hidden]{display:block}</style></noscript>
 </head>
 <body>
 <main>
@@ -31,7 +37,7 @@
 <section id="about" hidden>
 <a class="back" href="#">Back to Home Page</a>
 <h2>About Me</h2>
-<p>I am a criminal defense attorney. From 2023 to 2026 I was a staff attorney at Orleans Public Defenders in New Orleans, where I tried 16 jury trials and many bench trials, and wrote my own interlocutory appeals, including to the Louisiana Supreme Court.</p>
+<p>I am a criminal defense attorney. From 2023 to 2026 I was a staff attorney at Orleans Public Defenders in New Orleans, where I tried 16 jury trials and countless bench trials, and wrote my own interlocutory appeals, including to the Louisiana Supreme Court.</p>
 <p>I graduated from William &amp; Mary Law School in 2023. Before that, I studied government and psychology at the University of Texas at Austin.</p>
 </section>
 
@@ -120,17 +126,21 @@
 <hr>
 <footer>
 <p>This website is for general information only. It is not legal advice and does not create an attorney-client relationship.</p>
-<p>Copyright &copy; 2026 Krishant Dania</p>
+<p>Copyright &copy; {{ site.time | date: "%Y" }} Krishant Dania</p>
 </footer>
 </main>
 <script>
 {
   // Every section id must be listed here for its link to work.
   const ids = ['home','about','experience','education','writing','contact'];
-  function show(){
+  function show(event){
     const h = location.hash.slice(1);
     const cur = ids.includes(h) ? h : 'home';
     for (const id of ids) document.getElementById(id).hidden = id !== cur;
+    // Name the browser tab after the page, and tell screen readers the page changed.
+    const heading = document.querySelector('#' + cur + ' h2');
+    document.title = heading ? heading.textContent + ' | Krishant Dania' : 'Krishant Dania';
+    if (event && heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
     window.scrollTo(0,0);
   }
   addEventListener('hashchange', show);
